@@ -12,7 +12,7 @@ There are a few methods to find levels.
 
 1. [Create the level yourself](#create-the-level-yourself).
 2. [Use an online chart database](#use-an-online-chart-database).
-3. [Join our official Discord server for level sharing](#join-our-official-discord-server-for-level-sharing).
+3. [Join our official Discord server for level sharing](##join-our-official-discord-server-for-level-sharing).
 
 ## Create the level yourself
 
@@ -45,7 +45,7 @@ but generally you should be able to find the corresponding songs and patch every
 
 > We'll discuss how to make charts compatible with AstroDX in a later chapter.
 
-## Join our official Discord for level sharing
+## Join our official Discord server for level sharing
 
 We have a Discord server! 
 Players, charters, developers can join the server and talk about AstroDX, share levels, discuss issues and so on.
