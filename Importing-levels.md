@@ -16,7 +16,7 @@ There are a few methods to find levels.
 
 ## Create the level yourself
 
-On the web today, there are a couple of viable charting options to choose from.
+There are a couple of viable charting options on the web today to choose from.
 However, none of these are visually interactable editors, so you have to know some syntax to start.
 
 The most popular charting language is **3simai**, which is also the only language AstroDX supports at the moment.
@@ -37,20 +37,20 @@ Have fun charting!
 
 If you don't want to bother charting yourself, you also have the choice to find other people's charts on a database.
 
-We've planned an official chart database for AstroDX v2.0 in the near future, but it's not published (yet).
+We've planned an official chart database for AstroDX v2.0, but it's not been published (yet).
 
 On 3simai's official website, there's [a section for sharing custom fanmade charts](https://w.atwiki.jp/simai/pages/163.html).
-They require a bit converting to be able to work with AstroDX, 
-but generally you should be able to find the corresponding songs and patch everything together.
+They require a bit of converting to be able to work with AstroDX, 
+but generally, you should be able to find the corresponding songs and patch everything together.
 
 > We'll discuss how to make charts compatible with AstroDX in a later chapter.
 
 ## Join our official Discord server for level sharing
 
 We have a Discord server! 
-Players, charters, developers can join the server and talk about AstroDX, share levels, discuss issues and so on.
+Players, charters, and developers can join the server and talk about AstroDX, share levels, discuss issues, etc.
 
-If you feel like interacting with people or just want to watch us talk about latest changes in AstroDX, feel free to join us!
+If you feel like interacting with people or just want to watch us talk about the latest changes in AstroDX, feel free to join us!
 
 Invite link: <https://discord.gg/6fpETgpvjZ>
 
@@ -80,13 +80,13 @@ Here's a brief dissection:
 com.Reflektone.MaipadDX
 │   [0] chart-meta.fufu
 │   [1] settings.json
-└───[2] il2cpp
+├───[2] il2cpp
 └───[3] local
     └───[4] default
         └───[5] tutorial
             │    [6] bg.jpg
             │    [7] maidata.txt
-            │    [8] music.ogg
+            ╵    [8] music.ogg
 ```
 
 0. This file enables AstroDX to store local scores, offsets. **These data directly correspond to the folder name. If you rename the folders, your achievement will be erased**.
