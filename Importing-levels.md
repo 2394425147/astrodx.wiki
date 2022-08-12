@@ -94,7 +94,7 @@ com.Reflektone.MaipadDX
 1. This file stores configuration files related to the game. It's directly editable in-game through **settings**, but you can also edit it manually.
 2. IL2CPP enables Unity to pre-compile code for specific platforms. AOT compilation does increase build time, but it also improves compatibility with the target platform and can improve performance. [Read more...](https://docs.unity3d.com/Manual/IL2CPP.html)
 3. The local level storage directory. All levels and categories should be managed in this folder.
-4. The default category created at launch. You can also create categories under the same parent folder **`levels`**.
+4. The default category created at launch. You can also create categories under the same parent folder **`local`**.
 5. The built-in level imported at launch. You can import levels of the same structure under any category manually.
 6. The background illustration for the level
 7. **Required** - The core file containing chart data. **The game won't mark this as a valid import without this file.**
