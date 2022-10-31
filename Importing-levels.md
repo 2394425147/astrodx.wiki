@@ -1,4 +1,4 @@
-# Introduction
+# Importing levels
 
 To be able to play your favorite tracks in AstroDX, you need to know how to import these levels properly.
 
@@ -8,59 +8,29 @@ To be able to play your favorite tracks in AstroDX, you need to know how to impo
 ***
 
 
-# Finding a source
+## Making your levels compatible with AstroDX
 
-There are a few methods to find levels.
+Some levels aren't prepared to be imported into AstroDX out of the box. 
+In order to have AstroDX install them properly, we should begin by inspecting the level!
 
-1. [Create the level yourself](#create-the-level-yourself).
-2. [Use an online chart database](#use-an-online-chart-database).
-3. [Join our official Discord server for level sharing](##join-our-official-discord-server-for-level-sharing).
+Go into your newly downloaded level folder, and check for the files:
 
-## Create the level yourself
+```
+[1] level folder
+│    [2] bg.jpg
+│    [3] music.ogg
+╵    [4] maidata.txt
+```
 
-There are a couple of viable charting options on the web today to choose from.
-However, none of these are visually interactable editors, so you have to know some syntax to start.
+1. The level folder you just downloaded. If you got a compressed file, unzip it, and try to find a folder that somewhat looks like this.
+2. The background image of the level. (*.jpg or *.png files are accepted)
+3. The music of the level. (*.mp3 or *.ogg files are accepted, preferably *.ogg since it has lower latency)
+4. The chart contents of the level.
 
-The most popular charting language is **3simai**, which is also the only language AstroDX supports at the moment.
-
-We recommend reading [The official 3simai documentation](https://w.atwiki.jp/simai/pages/25.html) before jumping into the deep waters of charting!
-
-After you've familiarized yourself with the syntax, it's time to start charting, here are some charting tools:
-
-1. [3simai](https://ux.getuploader.com/simai/)
-2. [MajDataView / MajDataEdit](https://github.com/LingFeng-bbben/MajdataView)
-
-It's normal for a charter to spend a good few hours on a single track, 
-so take breaks once in a while and revise your charts often before releasing them.
-
-Have fun charting!
-
-## Use an online chart database
-
-If you don't want to bother charting yourself, you also have the choice to find other people's charts on a database.
-
-We've planned an official chart database for AstroDX v2.0, but it's not been published (yet).
-
-On 3simai's official website, there's [a section for sharing custom fanmade charts](https://w.atwiki.jp/simai/pages/163.html).
-They require a bit of converting to be able to work with AstroDX, 
-but generally, you should be able to find the corresponding songs and patch everything together.
-
-> We'll discuss how to make charts compatible with AstroDX in a later chapter.
-
-## Join our official Discord server for level sharing
-
-We have a Discord server! 
-Players, charters, and developers can join the server and talk about AstroDX, share levels, discuss issues, etc.
-
-If you feel like interacting with people or just want to watch us talk about the latest changes in AstroDX, feel free to join us!
-
-Invite link: <https://discord.gg/6fpETgpvjZ>
-
+**Both the music file and the chart file are required for a level to be recognized.** 
+AstroDX automatically looks for files with these names during import, so no worries about the file names! However, if the level you downloaded contains differently named files, see if you can identify what they are and rename them.
 
 ***
-
-
-# Level import overview
 
 Now that you've got your levels to import, it's time to put them into the game.
 
@@ -73,9 +43,7 @@ After you've gained access, navigate to `Internal Storage/Android/data`, and we'
 
 ## 1.x
 
-Go to `./com.Reflektone.MaipadDX/`, and observe the file structure.
-
-### File structure
+Find `./com.Reflektone.MaipadDX/`, you should be able to see the following:
 
 ```
 com.Reflektone.MaipadDX
@@ -84,32 +52,27 @@ com.Reflektone.MaipadDX
 ├───[2] il2cpp
 └───[3] local
     └───[4] default
-        └───[5] tutorial
-            │    [6] bg.jpg
-            │    [7] maidata.txt
-            ╵    [8] music.ogg
 ```
 
-0. This file enables AstroDX to store local scores and offsets. **These data directly correspond to the folder name. If you rename the folders, your achievement will be erased**.
-1. This file stores configuration files related to the game. It's directly editable in-game through **settings**, but you can also edit it manually.
-2. IL2CPP enables Unity to pre-compile code for specific platforms. AOT compilation does increase build time, but it also improves compatibility with the target platform and can improve performance. [Read more...](https://docs.unity3d.com/Manual/IL2CPP.html)
-3. The local level storage directory. All levels and categories should be managed in this folder.
+0. Scores and offsets attached to installed levels. **(⚠AstroDX stores these data based on the folder addresses of charts, you'll lose the data if the chart is renamed, moved, or deleted)**
+1. Stores preferences and settings. These settings can also be edited in-game through the settings screen (recommended).
+2. IL2CPP enables Unity to pre-compile code for better performance. [Read more...](https://docs.unity3d.com/Manual/IL2CPP.html)
+3. Stores levels. All levels and categories should be managed in this folder.
 4. The default category created at launch. You can also create categories under the same parent folder **`local`**.
-5. The built-in level imported at launch. You can import levels of the same structure under any category manually.
-6. The background illustration for the level
-7. **Required** - The core file containing chart data. **The game won't mark this as a valid import without this file.**
-8. **Required** - The music file associated with the level. **The game won't mark this as a valid import without this file.**
 
-`1.x` supports grouping by folders out of the box.
-Because of this, you have to always group levels by folder, even though all you have is 1 level in some cases.
+AstroDX `1.x` groups levels by folders. 
+However, it doesn't support top-level level imports, meaning levels can only be imported under categories.
 
+To import a level, simply move your level folder inside a category (e.g. default).
+
+**⚠ Make sure there aren't any residues inside `local` or any of the categories!** AstroDX won't be able to finish importing with stray files.
 
 ***
 
 
-## 2.x
+## 2.0.0.dev
 
-### 1.x to 2.x migration guide
+### 1.x to 2.0.0.dev migration guide
 
 Since 1.x, we've changed the package name from `MaipadDX` to `AstroDX` to clarify that AstroDX is not part of the Maipad series, and we've also made some changes to the way levels are stored. Because of this, you'll have to manually migrate the levels.
 
@@ -132,7 +95,7 @@ Navigate to `./com.Reflektone.AstroDX/`, and observe the file structure.
 Here's a brief dissection:
 
 ```
-com.Reflektone.MaipadDX
+com.Reflektone.AstroDX
 │   [0] level-index.nya
 │   [1] settings.json
 ├───[2] il2cpp
@@ -152,14 +115,14 @@ com.Reflektone.MaipadDX
 6. **Required** - The core file containing chart data. **The game won't mark this as a valid import without this file.**
 7. **Required** - The music file associated with the level. **The game won't mark this as a valid import without this file.**
 
-## Automatic import methods
+### Automatic import methods
 
 Starting from 2.0.dev-10, there are two automatic import methods. Level import, and collection import. 
 To use them, simply tap on these files and select `AstroDX` in the `Open with...` pop-up.
 
 Essentially, these are just `.zip` files with a modified extension name so that AstroDX recognizes these files.
 
-### Level import
+#### Level import
 
 This allows you to import one level at a time. The creation process is as follows:
 
@@ -167,12 +130,33 @@ This allows you to import one level at a time. The creation process is as follow
 2. Select all files, and compress them into a `.zip` file.
 3. On the compressed file, change the `.zip` extension to `.axlv`.
 
-### Collection import
+#### Collection import
 
 This allows you to import multiple levels at a time, as well as create an internal collection relationship. The creation process is as follows:
 
 1. Select all level folders you wish to add and compress them into a `.zip` file.
 2. On the compressed file, change the `.zip` extension to `.axco`.
+
+## 2.0.0.beta (latest)
+
+In 2.0.0.beta, we re-implemented folder-based categories. On top of that, you can also opt out of categorizing levels altogether, and just put them under `levels`.
+
+Find `./com.Reflektone.AstroDX/`, you should be able to see the following:
+
+```
+com.Reflektone.AstroDX
+│   [0] cache
+│   [1] settings.json
+├───[2] il2cpp
+└───[3] levels
+    └───[4] default
+```
+
+0. Scores and offsets attached to installed levels. **(⚠AstroDX stores these data based on the folder addresses of charts, you'll lose the data if the chart is renamed, moved, or deleted)**
+1. Stores preferences and settings.
+2. IL2CPP enables Unity to pre-compile code for better performance. [Read more...](https://docs.unity3d.com/Manual/IL2CPP.html)
+3. Stores levels. All levels and categories should be managed in this folder.
+4. The default category created at launch. You can also create categories under the same parent folder **`levels`**.
 
 # That's all!
 
