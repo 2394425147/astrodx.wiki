@@ -1,10 +1,5 @@
 # Importing levels
 
-To be able to play your favorite tracks in AstroDX, you need to know how to import these levels properly.
-
-> Things have changed in 2.x in terms of importing, so keep an eye out for some differences!
-
-
 ***
 
 
