@@ -13,7 +13,7 @@ Go into your newly downloaded level folder, and check for the files:
 ```
 [1] level folder
 │    [2] bg.jpg
-│    [3] music.ogg
+│    [3] track.ogg
 ╵    [4] maidata.txt
 ```
 
@@ -98,7 +98,7 @@ com.Reflektone.AstroDX
     └───[4] tutorial
             │    [5] bg.jpg
             │    [6] maidata.txt
-            ╵    [7] music.ogg
+            ╵    [7] track.ogg
 ```
 
 0. This file enables AstroDX to store local scores, offsets, as well as collection data. **These data directly correspond to the folder name. If you rename the folders, your achievement will be erased**.
@@ -111,6 +111,9 @@ com.Reflektone.AstroDX
 7. **Required** - The music file associated with the level. **The game won't mark this as a valid import without this file.**
 
 ### Automatic import methods
+
+> **Warning**
+> **This feature is no longer supported**: Automatic import support has been dropped as of 2.0.0.pre.beta, but it will be added back later with better functionalities.
 
 Starting from 2.0.dev-10, there are two automatic import methods. Level import, and collection import. 
 To use them, simply tap on these files and select `AstroDX` in the `Open with...` pop-up.
@@ -132,9 +135,27 @@ This allows you to import multiple levels at a time, as well as create an intern
 1. Select all level folders you wish to add and compress them into a `.zip` file.
 2. On the compressed file, change the `.zip` extension to `.axco`.
 
-## 2.0.0.beta (latest)
+## 2.0.0.pre.beta (latest)
 
 In 2.0.0.beta, we re-implemented folder-based categories. On top of that, you can also opt out of categorizing levels altogether, and just put them under `levels`.
+
+### 1.x/2.0.0.dev to 2.0.0.pre.beta migration guide
+
+Since 2.0.0.pre.beta uses a new signature, you may need to uninstall the game first.
+
+- backup your levels, along with the chart-meta.fufu file to a location outside of com.Reflektone.MaipadDX
+- uninstall the game
+- install 2.0, open the game at least once
+- close the game
+- copy your chart-meta.fufu inside com.Reflektone.AstroDX/files/ (make a backup just in case conversion fails)
+- start the game
+- scores and level data will be transferred if possible
+
+If the above migration fails, you may need to resolve some issues manually:
+- migrate your levels to com.Reflektone.AstroDX/files/levels/
+- if `chart-meta.fufu.backup` exists, rename it back to `chart-meta.fufu` to re-activate the score transfer
+
+### File structure
 
 Find `./com.Reflektone.AstroDX/`, you should be able to see the following:
 
